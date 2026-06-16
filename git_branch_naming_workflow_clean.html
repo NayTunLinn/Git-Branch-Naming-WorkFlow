@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Git Branch Naming & Workflow Guide</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;--card:#ffffff;--ink:#111827;--muted:#64748b;--line:#e5e7eb;--soft:#f1f5f9;
+      --brand:#2563eb;--brand2:#0f172a;--green:#16a34a;--red:#dc2626;--code:#0f172a;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;font-size:13px;line-height:1.45}
+    .page{max-width:1040px;margin:0 auto;padding:30px 22px 46px}
+    .hero{background:linear-gradient(135deg,#0f172a,#1d4ed8);color:white;border-radius:22px;padding:28px 30px;box-shadow:0 18px 50px rgba(15,23,42,.18)}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;opacity:.78;font-weight:700}.hero h1{margin:8px 0 8px;font-size:34px;line-height:1.08;letter-spacing:-.04em}.hero p{margin:0;max-width:780px;color:#dbeafe;font-size:14px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);padding:6px 10px;border-radius:999px;font-size:12px;color:#eff6ff}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(15,23,42,.05)}.wide{grid-column:1 / -1}.card h2{font-size:17px;letter-spacing:-.02em;margin:0 0 12px}.card h3{font-size:14px;margin:15px 0 8px}.small{font-size:12px;color:var(--muted)}
+    .tree{background:var(--code);color:#dbeafe;border-radius:14px;padding:15px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;overflow:auto;margin:0}.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}.rule{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-weight:650}.rule span{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#f8fafc;color:#334155;font-size:11px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}td code,.pill{white-space:nowrap}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef2ff;color:#1e3a8a;padding:2px 5px;border-radius:6px;font-size:11.5px}.codeblock{background:var(--code);color:#e5e7eb;border-radius:14px;padding:13px 15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;overflow:auto;margin:10px 0}.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+    ul{margin:8px 0 0;padding-left:18px}li{margin:4px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.callout{border-left:4px solid var(--brand);background:#eff6ff;border-radius:14px;padding:13px 15px;margin-top:10px}.callout strong{color:#1d4ed8}.workflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700}.arrow{color:var(--muted);font-weight:900}.footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+    @media print{body{background:#fff}.page{max-width:none;padding:0}.hero,.card{box-shadow:none}.grid{gap:10px;margin-top:10px}.card{break-inside:avoid;border-radius:14px;padding:14px}.hero{border-radius:0;margin-bottom:10px}.hero h1{font-size:28px}.chips{margin-top:12px}.page-break{break-before:page}}
+    @media(max-width:760px){.grid,.split{grid-template-columns:1fr}.hero h1{font-size:28px}.page{padding:18px 14px 32px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Best Practice Guide</div>
+      <h1>Git Branch Naming & Workflow</h1>
+      <p>A compact standard for clear, searchable, automation-friendly branch names across GitHub, GitLab, Azure DevOps, and Bitbucket.</p>
+      <div class="chips"><span class="chip">Clean naming</span><span class="chip">PR workflow</span><span class="chip">Team ready</span><span class="chip">CI/CD friendly</span></div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Branch Structure</h2>
+        <pre class="tree">main
+├── feature/*
+├── bugfix/*
+├── hotfix/*
+├── release/*
+├── refactor/*
+├── chore/*
+├── docs/*
+├── test/*
+├── experiment/*
+└── spike/*</pre>
+      </article>
+
+      <article class="card">
+        <h2>Main Branches</h2>
+        <h3><code>main</code></h3>
+        <p class="small">Production-ready code.</p>
+        <div class="rules"><div class="rule">Protected<span>No direct commits</span></div><div class="rule">PR required<span>Review before merge</span></div><div class="rule">CI/CD required<span>Build and test gate</span></div><div class="rule">Deployable<span>Stable source</span></div></div>
+        <h3><code>develop</code> optional</h3>
+        <p class="small">Use for Git Flow, integration testing, and pre-release work. Small teams can skip it.</p>
+      </article>
+
+      <article class="card wide">
+        <h2>Branch Types</h2>
+        <table>
+          <thead><tr><th>Type</th><th>Purpose</th><th>Pattern</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>feature</code></td><td>New functionality or enhancement</td><td><code>feature/&lt;ticket&gt;-&lt;description&gt;</code></td><td><code>feature/SUN-101-user-login</code></td></tr>
+            <tr><td><code>bugfix</code></td><td>QA, UAT, or normal defect fix</td><td><code>bugfix/&lt;ticket&gt;-&lt;description&gt;</code></td><td><code>bugfix/SUN-201-login-timeout</code></td></tr>
+            <tr><td><code>hotfix</code></td><td>Production emergency</td><td><code>hotfix/&lt;ticket&gt;-&lt;description&gt;</code></td><td><code>hotfix/SUN-301-payment-failure</code></td></tr>
+            <tr><td><code>release</code></td><td>Release preparation</td><td><code>release/&lt;version&gt;</code></td><td><code>release/v1.0.0</code></td></tr>
+            <tr><td><code>refactor</code></td><td>Code cleanup without business logic change</td><td><code>refactor/&lt;description&gt;</code></td><td><code>refactor/user-service-cleanup</code></td></tr>
+            <tr><td><code>chore</code></td><td>Build, config, dependency, tooling</td><td><code>chore/&lt;description&gt;</code></td><td><code>chore/update-dotnet8</code></td></tr>
+            <tr><td><code>docs</code></td><td>Documentation updates</td><td><code>docs/&lt;description&gt;</code></td><td><code>docs/deployment-guide</code></td></tr>
+            <tr><td><code>test</code></td><td>Test setup or automated testing</td><td><code>test/&lt;description&gt;</code></td><td><code>test/add-unit-tests</code></td></tr>
+            <tr><td><code>experiment</code></td><td>Temporary POC or research</td><td><code>experiment/&lt;description&gt;</code></td><td><code>experiment/new-ui-framework</code></td></tr>
+            <tr><td><code>spike</code></td><td>Research unclear requirements</td><td><code>spike/&lt;description&gt;</code></td><td><code>spike/sap-integration</code></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Recommended Patterns</h2>
+        <h3>With Ticket System</h3>
+        <div class="codeblock">feature/SUN-101-add-dashboard<br>bugfix/SUN-102-fix-export<br>hotfix/SUN-103-security-patch</div>
+        <h3>Without Ticket System</h3>
+        <div class="codeblock">feature/add-login<br>bugfix/fix-upload-error<br>refactor/clean-validation-service</div>
+      </article>
+
+      <article class="card">
+        <h2>Naming Rules</h2>
+        <table>
+          <thead><tr><th>Rule</th><th>Good</th><th>Avoid</th></tr></thead>
+          <tbody>
+            <tr><td>Lowercase description</td><td><code>feature/add-login</code></td><td><code>Feature/AddLogin</code></td></tr>
+            <tr><td>Hyphens</td><td><code>feature/customer-export</code></td><td><code>feature/customer_export</code></td></tr>
+            <tr><td>Short names</td><td><code>feature/add-login</code></td><td><code>feature/add-login-screen-with-email-validation-and-password-reset-support</code></td></tr>
+            <tr><td>Work, not people</td><td><code>feature/SUN-101-user-login</code></td><td><code>feature/john-user-login</code></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card wide">
+        <h2>Developer Names in Branches</h2>
+        <div class="split">
+          <div>
+            <h3><span class="ok">Recommended:</span> No developer names</h3>
+            <div class="codeblock">feature/SUN-101-user-login</div>
+            <p class="small">Git already tracks author, committer, Pull Request owner, and reviewer.</p>
+          </div>
+          <div>
+            <h3>Allowed Exceptions</h3>
+            <div class="codeblock">sandbox/sunfix-testing<br>training/sunfix-git-practice<br>experiment/sunfix-ai-research</div>
+            <p class="small">Use only for personal sandbox, training, or temporary research work.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Enterprise Examples</h2>
+        <h3>ERP</h3><div class="codeblock">feature/ERP-101-material-master-import<br>feature/ERP-102-vendor-master-upload<br>bugfix/ERP-201-stock-report-error<br>release/v2.5.0</div>
+        <h3>SAP</h3><div class="codeblock">feature/SAP-101-mm-material-migration<br>feature/SAP-102-functional-location-upload<br>bugfix/SAP-201-equipment-mapping</div>
+      </article>
+
+      <article class="card">
+        <h2>ASP.NET Core Examples</h2>
+        <div class="codeblock">feature/add-role-management<br>feature/add-jwt-authentication<br>bugfix/fix-model-validation<br>refactor/service-layer-cleanup</div>
+        <h2 style="margin-top:18px">PR Naming</h2>
+        <p class="small">Pattern: <code>[TICKET] Short Description</code></p>
+        <div class="codeblock">[SUN-101] Add User Login<br>[SUN-102] Material Import Module<br>[SUN-103] Fix Tax Calculation</div>
+      </article>
+
+      <article class="card wide page-break">
+        <h2>Standard Git Workflow</h2>
+        <div class="split">
+          <div><h3>Create Branch</h3><div class="codeblock">git checkout main<br>git pull<br>git checkout -b feature/SUN-101-user-login</div></div>
+          <div><h3>Push Branch</h3><div class="codeblock">git push -u origin feature/SUN-101-user-login</div></div>
+        </div>
+        <h3>Pull Request Flow</h3>
+        <div class="workflow"><span class="step">Feature Branch</span><span class="arrow">→</span><span class="step">Pull Request</span><span class="arrow">→</span><span class="step">Code Review</span><span class="arrow">→</span><span class="step">Merge to main</span></div>
+        <h3>Delete Branch</h3>
+        <div class="codeblock">git branch -d feature/SUN-101-user-login<br>git push origin --delete feature/SUN-101-user-login</div>
+      </article>
+
+      <article class="card wide">
+        <h2>Professional Team Standard</h2>
+        <div class="codeblock">feature/&lt;ticket&gt;-&lt;description&gt;<br>bugfix/&lt;ticket&gt;-&lt;description&gt;<br>hotfix/&lt;ticket&gt;-&lt;description&gt;<br>release/&lt;version&gt;<br>refactor/&lt;description&gt;<br>chore/&lt;description&gt;<br>docs/&lt;description&gt;<br>test/&lt;description&gt;<br>experiment/&lt;description&gt;<br>spike/&lt;description&gt;</div>
+        <div class="callout"><strong>Final rule:</strong> A branch name should answer <strong>what work is being done</strong>, not <strong>who is doing it</strong>. Consistency is more important than perfection.</div>
+      </article>
+    </section>
+    <div class="footer">Git Branch Naming & Workflow Guide</div>
+  </main>
+</body>
+</html>
